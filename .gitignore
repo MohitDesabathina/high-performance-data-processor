@@ -1,0 +1,6 @@
+.runtime/
+target/
+.release/
+*.log
+*.jfr
+*.parquet
