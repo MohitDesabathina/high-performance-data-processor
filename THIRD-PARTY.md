@@ -1,0 +1,1 @@
+Synthetic inputs. Temurin GPLv2 with Classpath Exception. DuckDB MIT. JMH GPLv2 with Classpath Exception. JUnit EPL-2.0. Maven Apache-2.0. Dependency binaries and native libraries excluded. See artifacts.lock and evidence/osv.csv. Check transitive notices before binary redistribution.
