@@ -34,7 +34,25 @@ class BoundaryTest {
         }
     }
 
-    
+    @Test void oneFilePerWorkerAndSameSizeCorruption() throws Exception {
+        var data=scratch.resolve("force.csv");
+        Main.generate(data,30_000);
+        assertEquals(Main.baseline(data,1),Main.aggregate(data,1,16,scratch));
+        try(var paths=Files.list(scratch)){
+            assertEquals(1,paths.filter(p->p.toString().endsWith(".bin")).count());
+        }
+        var table=new Main.Table(16,scratch);
+        try(table){
+            for(int i=0;i<250;i++)table.add(i,i);
+        }
+        assertEquals(1,table.runs.size());
+        var file=table.runs.get(0);
+        byte[] corrupted=Files.readAllBytes(file);
+        corrupted[26]^=1;
+        Files.write(file,corrupted);
+        var failure=assertThrows(IOException.class,()->table.merge(new TreeMap<>()));
+        assertTrue(failure.getMessage().contains("checksum"));
+    }
 
     
 
