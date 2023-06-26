@@ -54,7 +54,14 @@ class BoundaryTest {
         assertTrue(failure.getMessage().contains("checksum"));
     }
 
-    
+    @Test void overflowAcrossFrames() throws Exception {
+        try(var table=new Main.Table(16,scratch)){
+            table.add(0,Long.MAX_VALUE);
+            for(int i=1;i<=11;i++)table.add(i,1);
+            table.add(0,1);
+            assertThrows(ArithmeticException.class,()->table.merge(new TreeMap<>()));
+        }
+    }
 
     
 }
