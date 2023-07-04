@@ -63,5 +63,15 @@ class BoundaryTest {
         }
     }
 
-    
+    @Test void parquetCannotSilentlyCoerce() throws Exception {
+        for(String expression:List.of("1.5::DOUBLE k, 1::BIGINT v","1::INTEGER k, 2.5::DOUBLE v",
+                "1::INTEGER k, NULL::BIGINT v","NULL::INTEGER k, 2::BIGINT v")){
+            Path file=scratch.resolve(UUID.randomUUID()+".PARQUET");
+            try(var c=Main.connection(1);var s=c.createStatement()){
+                s.execute("COPY (SELECT "+expression+") TO "+Main.quote(file)+" (FORMAT PARQUET)");
+            }
+            assertThrows(IOException.class,()->Main.aggregate(file,1,16,scratch));
+            assertThrows(IOException.class,()->Main.baseline(file,1));
+        }
+    }
 }
