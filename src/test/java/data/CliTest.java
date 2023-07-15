@@ -39,7 +39,18 @@ class CliTest {
         assertEquals("oops\n", Files.readString(path));
     }
 
-    
+    @Test void exactStatisticsAndRanking() throws IOException {
+        var path = Files.writeString(dir.resolve("group sample.csv"), "9,-1\n3,4\n7,8\n3,10\n9,4\n").toString();
+        var top = command("top", path, "2", "16", "2");
+        assertEquals(0, top.code, top.error);
+        assertEquals("key,count,sum,min,max\n3,2,14,4,10\n9,2,3,-1,4\n", top.output);
+        assertEquals("key,count,sum,min,max\n7,1,8,8,8\n", command("query", path, "2", "16", "7").output);
+        assertEquals("key,count,sum,min,max\n", command("query", path, "2", "16", "0").output);
+        String json = command("report", path, "1", "32", "1").output;
+        assertTrue(json.contains("\"rows\":5,\"groups\":3,\"sum\":25,\"min\":-1,\"max\":10"), json);
+        assertTrue(json.contains("\"largestGroupShare\":0.4,\"hhi\":0.36"), json);
+        assertTrue(json.contains("\"top\":[{\"key\":3,\"count\":2,\"sum\":14,\"min\":4,\"max\":10}]"));
+    }
 
     
 
