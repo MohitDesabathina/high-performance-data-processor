@@ -52,7 +52,14 @@ class CliTest {
         assertTrue(json.contains("\"top\":[{\"key\":3,\"count\":2,\"sum\":14,\"min\":4,\"max\":10}]"));
     }
 
-    
+    @Test void emptyAndWideTotals() throws IOException {
+        Path empty = Files.createFile(dir.resolve("empty.csv"));
+        var json = command("inspect", empty.toString(), "1", "16");
+        assertEquals(0, json.code, json.error);
+        assertTrue(json.output.contains("\"min\":null,\"max\":null,\"largestGroupShare\":null,\"hhi\":null"));
+        Path wide = Files.writeString(dir.resolve("wide.csv"), "0,9223372036854775807\n1,1\n");
+        assertTrue(command("inspect", wide.toString(), "1", "16").output.contains("\"sum\":9223372036854775808,"));
+    }
 
     
 
