@@ -61,7 +61,20 @@ class CliTest {
         assertTrue(command("inspect", wide.toString(), "1", "16").output.contains("\"sum\":9223372036854775808,"));
     }
 
-    
+    @Test void checkSpillAndReconciliation() {
+        for (var suffix : List.of(".csv", ".parquet")) {
+            String file = dir.resolve("data"+suffix).toString();
+            assertEquals(0, command("generate",file,"200").code);
+            Result inspect = command("inspect",file,"1","16");
+            assertEquals(0, inspect.code, inspect.error);
+            assertTrue(inspect.output.contains("\"spillFiles\":1,"), inspect.output);
+            assertFalse(inspect.output.contains("\"spillBytes\":0,"));
+            var check = command("reconcile",file,"1","16");
+            assertEquals(0, check.code, check.error);
+            assertTrue(check.output.contains("\"status\":\"MATCH\""));
+            assertTrue(check.output.contains("\"differences\":0,\"firstMismatch\":null"));
+        }
+    }
 
     
 }
