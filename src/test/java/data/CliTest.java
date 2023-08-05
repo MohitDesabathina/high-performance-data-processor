@@ -76,5 +76,12 @@ class CliTest {
         }
     }
 
-    
+    @Test void detectsMissingExtraAndChangedGroups() {
+        var out = new ByteArrayOutputStream();
+        var one = new Main.Stats(1, 4, 4, 4);
+        var two = new Main.Stats(2, 8, 4, 4);
+        assertEquals(4, Cli.reconcile(new TreeMap<>(Map.of(2, one, 4, two)),
+                new TreeMap<>(Map.of(1, one, 4, one)), 1, 2, new PrintStream(out)));
+        assertTrue(out.toString(StandardCharsets.UTF_8).contains("\"differences\":3,\"firstMismatch\":1"));
+    }
 }
