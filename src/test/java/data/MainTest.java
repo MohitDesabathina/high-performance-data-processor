@@ -24,7 +24,15 @@ class MainTest {
         assertThrows(FileAlreadyExistsException.class,()->Main.generate(file,200));
         assertThrows(IllegalArgumentException.class,()->Main.aggregate(file,0,32,root));
     }
-    
+    @Test void spill()throws Exception{
+        var file=root.resolve("in.csv"); Main.generate(file,10003);
+        assertEquals(Main.aggregate(file,1,8192,root),Main.aggregate(file,1,1024,root));
+        var t=new Main.Table(16,root);
+        for(int i=0;i<15;i++)t.add(i,i);
+        assertFalse(t.runs.isEmpty());
+        Files.writeString(t.runs.get(0),"damage");
+        assertThrows(java.io.IOException.class,()->t.merge(new TreeMap<>()));
+    }
     
     
 }
