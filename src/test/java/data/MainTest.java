@@ -33,6 +33,9 @@ class MainTest {
         Files.writeString(t.runs.get(0),"damage");
         assertThrows(java.io.IOException.class,()->t.merge(new TreeMap<>()));
     }
-    
+    @Test void parquet()throws Exception{
+        var f=root.resolve("sample.parquet");Main.generate(f,100003);
+        assertEquals(Main.baseline(f,2),Main.aggregate(f,2,8192,root));
+    }
     
 }
