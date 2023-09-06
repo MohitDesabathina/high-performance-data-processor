@@ -37,5 +37,14 @@ class MainTest {
         var f=root.resolve("sample.parquet");Main.generate(f,100003);
         assertEquals(Main.baseline(f,2),Main.aggregate(f,2,8192,root));
     }
-    
+    @Test @org.junit.jupiter.api.condition.EnabledIfSystemProperty(named="full",matches="true")
+    void windows()throws Exception{
+        var csv=root.resolve("many.csv");var pq=root.resolve("many.parquet");
+        Main.generate(csv,1800000);Main.generate(pq,1800000);
+        assertTrue(Files.size(csv)>Main.WINDOW*2L);
+        var sql=Main.baseline(csv,4);
+        assertEquals(sql,Main.aggregate(csv,4,8192,root));
+        assertEquals(sql,Main.aggregate(pq,4,8192,root));
+        assertEquals(sql,Main.baseline(pq,4));
+    }
 }
