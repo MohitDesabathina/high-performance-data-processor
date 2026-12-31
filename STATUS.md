@@ -1,4 +1,14 @@
-> **Historical development log.** Checkpoints, pending tasks and artifact paths refer to the local builds described below. Files mentioned here may be absent from this checkout. See the [README](README.md) for usage instructions and notes on reconstructed dates.
+# Development notes
+
+GitHub records December 30, 2026 (UTC) as the creation date of this repository. Earlier commit dates include reconstructed milestones and cannot establish the original development timeline.
+
+Earlier work logs refer to “Agent 2.” The [documentation change](https://github.com/MohitDesabathina/high-performance-data-processor/commit/38c8feae8346f92789d8d4b430d0c8e64a3fa3b2) preserves the original wording in its diff. That label does not identify the author of individual code changes.
+
+OpenAI Codex assisted with documentation and CI configuration. See the [workflow](.github/workflows/ci.yml) for the checks it runs and [GitHub Actions](https://github.com/MohitDesabathina/high-performance-data-processor/actions/workflows/ci.yml) for results by commit. The [benchmark notes](BENCHMARK.md) describe the available measurements.
+
+## Historical log
+
+The entries below retain the original build notes. Pending tasks, local paths and packaging results reflect those runs. Some referenced files are outside this repository. Follow the [README](README.md) for current instructions.
 
 # IMPLEMENTING | Java 17 CLI with comparative checks. Next provision local runtime and dependencies.
 Temurin 17.0.21.1+2 verified SHA256 eafba0944f777abdc74d5aad16049c9b5a1275b6ce99e2939ba9f7f3e6f08c87 under .runtime/jdk. Bootstrap Maven verify 29.278s exit 0 before tests. Next compare SQL and Java.

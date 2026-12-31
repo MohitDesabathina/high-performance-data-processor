@@ -2,7 +2,11 @@
 
 Group integer records from CSV or Parquet with a Java command-line tool. Workers spill sorted partial results to disk for merging. A separate DuckDB query can check the aggregate output.
 
-[Implementation](src/main/java/data/Main.java) · [Tests](src/test/java/data/BoundaryTest.java) · [Architecture](ARCHITECTURE.md) · [Benchmark](BENCHMARK.md)
+[Implementation](src/main/java/data/Main.java) · [Tests](src/test/java/data/BoundaryTest.java) · [Architecture](ARCHITECTURE.md) · [Benchmark](BENCHMARK.md) · [CI runs](https://github.com/MohitDesabathina/high-performance-data-processor/actions/workflows/ci.yml)
+
+[Regression test](https://github.com/MohitDesabathina/high-performance-data-processor/blob/c98d8f670b565cf81c178e144824791c213ee2aa/src/test/java/data/BoundaryTest.java#L37) · The corruption case changes file contents while keeping the same byte count.
+
+> **Project history.** Published on GitHub in December 2026. The commit history includes reconstructed milestones. [Development notes](STATUS.md) explain the dates and the scope of the tests.
 
 ## Local setup
 
@@ -20,7 +24,3 @@ Run pwsh -File bench.ps1 with JAVA_HOME set to repeat the CSV profile. The profi
 
 ## Group concentration and spill metrics
 Use run.bat inspect FILE 4 8192 10 for group concentration, elapsed nanoseconds, spill bytes and top keys in JSON. HHI sums squared row fractions. Use top FILE 4 8192 10 for CSV or reconcile FILE 4 8192 for a DuckDB check. Exit codes are 0 success, 2 usage error, 3 processing error, 4 mismatch. Use arbitrary precision JSON readers for large sums. Keep inputs stable during reads. Parquet requires k INTEGER and v BIGINT. Scratch uses up to one checksummed stream per spilling worker.
-
-## Project history
-
-Some Git dates represent reconstructed portfolio milestones and may differ from actual development dates. [Development notes](STATUS.md) record local checks and limitations.
