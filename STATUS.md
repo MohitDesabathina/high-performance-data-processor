@@ -1,3 +1,5 @@
+> **Historical development log.** Checkpoints, pending tasks and artifact paths refer to the local builds described below. Files mentioned here may be absent from this checkout. See the [README](README.md) for usage instructions and notes on reconstructed dates.
+
 # IMPLEMENTING | Java 17 CLI with comparative checks. Next provision local runtime and dependencies.
 Temurin 17.0.21.1+2 verified SHA256 eafba0944f777abdc74d5aad16049c9b5a1275b6ce99e2939ba9f7f3e6f08c87 under .runtime/jdk. Bootstrap Maven verify 29.278s exit 0 before tests. Next compare SQL and Java.
 Maven verify -Dfull=true exit 1 4 passed 1 error evidence/full.log. Correction 1 use separate malformed fixtures because Windows locks mapped input against truncation. Added JFR and fixed 20-byte CSV generation. Next verify.

@@ -1,4 +1,11 @@
-# Numeric data processor
+# Numeric Data Processor
+
+Group integer records from CSV or Parquet with a Java command-line tool. Workers spill sorted partial results to disk for merging. A separate DuckDB query can check the aggregate output.
+
+[Implementation](src/main/java/data/Main.java) · [Tests](src/test/java/data/BoundaryTest.java) · [Architecture](ARCHITECTURE.md) · [Benchmark](BENCHMARK.md)
+
+## Local setup
+
 Local command line on Windows x64, Temurin 17.0.21.1+2, Maven 3.9.11. Set JAVA_HOME or use .runtime/jdk. The verified Windows JDK archive hash is in STATUS. It is not bundled. Run setup.bat, verify.bat fast, verify.bat full and run.bat. Use setup.bat offline after supplying .runtime/m.zip and .runtime/repo with all 203 locked files. The wrapper never resolves missing artifacts online. macOS not runtime-verified. Use sh setup.sh, sh verify.sh fast, sh verify.sh full, sh run.sh with the same JDK version.
 ```
 run.bat generate target/sample.csv 1800000
@@ -13,3 +20,7 @@ Run pwsh -File bench.ps1 with JAVA_HOME set to repeat the CSV profile. The profi
 
 ## Group concentration and spill metrics
 Use run.bat inspect FILE 4 8192 10 for group concentration, elapsed nanoseconds, spill bytes and top keys in JSON. HHI sums squared row fractions. Use top FILE 4 8192 10 for CSV or reconcile FILE 4 8192 for a DuckDB check. Exit codes are 0 success, 2 usage error, 3 processing error, 4 mismatch. Use arbitrary precision JSON readers for large sums. Keep inputs stable during reads. Parquet requires k INTEGER and v BIGINT. Scratch uses up to one checksummed stream per spilling worker.
+
+## Project history
+
+Some Git dates represent reconstructed portfolio milestones and may differ from actual development dates. [Development notes](STATUS.md) record local checks and limitations.
